@@ -2,10 +2,13 @@
 
 namespace Sunnysideup\SilverStripeSvg;
 
+use DOMDocument;
 use SilverStripe\Assets\Image;
 
 class SVGImage extends Image
 {
+    private static $table_name = 'SVGImage';
+
     private static $flush = false;
 
     public function getFileType()
@@ -27,7 +30,7 @@ class SVGImage extends Image
             $filePath = $this->getFullPath();
 
             // parse SVG
-            $out = new \DOMDocument();
+            $out = new DOMDocument();
             $out->load($filePath);
             if (! is_object($out) || ! is_object($out->documentElement)) {
                 return false;
@@ -104,7 +107,7 @@ class SVGImage extends Image
         }
 
         // else just forward to regular Image class
-        return call_user_func_array('parent::getFormattedImage', func_get_args());
+        return call_user_func_array(parent::getFormattedImage(...), func_get_args());
     }
 
     //
@@ -133,5 +136,6 @@ class SVGImage extends Image
         if (file_exists($filePath)) {
             return file_get_contents($filePath);
         }
+        return null;
     }
 }
